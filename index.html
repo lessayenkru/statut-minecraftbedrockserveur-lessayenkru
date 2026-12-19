@@ -4,10 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les Sayenkru – Statut du serveur</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-  <style>
+<style>
   :root { --vert:#4caf50; --rouge:#e53935; --orange:#ffa726; --gris:#9e9e9e; }
   * { box-sizing: border-box; }
   body {
@@ -75,6 +72,19 @@
     background: #5865f2; color: #fff; text-decoration: none; border: 3px solid #000;
   }
   .pied { color: #666; font-size: .75rem; margin-top: 20px; text-align: center; }
+
+  /* ===== Switch : nouvelle méthode / ancienne barrée ===== */
+  .nouvelle-methode h3 { margin: 4px 0 8px; font-size: 1.05rem; color: #8fd16a; }
+  .nouvelle-methode video, .nouvelle-methode img {
+    display: block; width: 100%; margin: 8px 0 12px; border: 3px solid #000; background: #000;
+  }
+  .separateur { color: #666; text-align: center; letter-spacing: -1px; overflow: hidden; white-space: nowrap; }
+  .bandeau-obsolete {
+    display: inline-block; background: var(--rouge); color: #fff; font-weight: 700;
+    padding: 4px 10px; border: 2px solid #000; margin: 14px 0 8px;
+  }
+  .ancienne-methode { text-decoration: line-through; opacity: .45; }
+  .ancienne-methode code { color: #999; }
 </style>
 </head>
 <body>
@@ -129,14 +139,42 @@
     <div class="bloc">
       <h2>3. Se connecter sur Nintendo Switch</h2>
       <p class="note">Il faut un compte Microsoft/Xbox connecté à Minecraft et un abonnement Nintendo Switch Online.</p>
-      <ol>
+
+      <div class="nouvelle-methode">
+        <h3>🎮 Nouvelle méthode pour rejoindre le serveur</h3>
+        <p>Le DNS BedrockConnect ne marche plus depuis la 26.70. À la place, on passe par un <strong>ami relais</strong> 👇</p>
+        <p class="separateur">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>0️⃣ Remets le DNS de ta Switch en <strong>Automatique</strong> si tu l'avais changé (début de la vidéo 1).</p>
+        <p>1️⃣ <strong>Une seule fois</strong> (vidéo 1) : Minecraft → <strong>Social</strong> → <strong>Chercher joueurs</strong>
+           → <strong>le pseudo du relais</strong> <span class="note">(donné sur Discord après ton inscription, voir l'étape 1)</span>
+           → ajoute-le en ami → rejoins sa partie.</p>
+        <video controls preload="metadata" playsinline poster="astuce1.jpg">
+          <source src="astuce1.mp4" type="video/mp4">
+          <a href="astuce1.mp4">Télécharger la vidéo 1</a>
+        </video>
+        <p>2️⃣ <strong>Ensuite</strong> (vidéo 2 + capture) : <strong>Jouer</strong> → <strong>Mondes</strong>
+           → <strong>Les Sayenkru</strong> (« Monde d'un ami ») → rejoindre.</p>
+        <img src="preview.jpg" alt="Onglet Mondes : le monde Les Sayenkru marqué Monde d'un ami">
+        <video controls preload="metadata" playsinline poster="astuce2.jpg">
+          <source src="astuce2.mp4" type="video/mp4">
+          <a href="astuce2.mp4">Télécharger la vidéo 2</a>
+        </video>
+        <p class="separateur">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+        <p>⏳ Le chargement est long, c'est normal, n'annule pas.<br>
+           🔒 Il faut Nintendo Switch Online.<br>
+           ❗ Un souci ? Envoie une capture de l'erreur sur le Discord.<br>
+           🤫 Gardez le pseudo du relais pour le groupe !</p>
+      </div>
+
+      <span class="bandeau-obsolete">❌ Ancienne méthode : ne marche plus depuis la 26.70</span>
+      <ol class="ancienne-methode">
         <li>Sur la Switch : <strong>Paramètres → Internet</strong> → sélectionne ta box → <strong>Modifier les paramètres</strong>.</li>
         <li><strong>Paramétrage du DNS</strong> : <strong>Manuel</strong>.<br>
             DNS primaire : <code>104.238.130.180</code><br>
             DNS secondaire : <code>8.8.8.8</code><br>
             Puis <strong>Sauvegarder</strong>.</li>
         <li>Lance Minecraft → <strong>Jouer</strong> → onglet <strong>Serveurs</strong>.</li>
-        <li>Choisis un serveur dont la description indique <strong>« Join To Open Server List »</strong>. Regarde bien la description, pas le nom : ça change d'une connexion à l'autre. <span class="note">(Conseil : « Galaxite » fonctionne le mieux, même si la description n'apparaît pas toujours.)</span></li>
+        <li>Choisis un serveur dont la description indique <strong>« Join To Open Server List »</strong>. Regarde bien la description, pas le nom : ça change d'une connexion à l'autre. <span class="note">(Conseil : « Mineville Zeqa » fonctionne le mieux, même si la description n'apparaît pas toujours.)</span></li>
         <li>Appuie sur <strong>Jouer</strong> : l'écran de <strong>BedrockConnect</strong> s'ouvre.</li>
         <li>Choisis <strong>Connect to a Server</strong>, entre l'adresse reçue sur Discord, laisse le port <code>19132</code>, puis <strong>Envoyer</strong>.</li>
       </ol>
